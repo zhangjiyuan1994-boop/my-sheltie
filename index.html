@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luna · 我的喜乐蒂</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:   #fdf8f3;
+      --sand:    #f0e9df;
+      --warm:    #e8ddd0;
+      --accent:  #b07d5a;
+      --accent2: #d4a678;
+      --text:    #3d2f24;
+      --muted:   #8c7b6e;
+      --white:   #ffffff;
+      --shadow:  rgba(176,125,90,.12);
+    }
+
+    body {
+      font-family: 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(160deg, #f7ede0 0%, #fdf8f3 60%);
+      padding: 56px 24px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 20%, #e8c89a22 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 80%, #d4a67818 0%, transparent 50%);
+    }
+    .avatar-wrap {
+      position: relative; display: inline-block; margin-bottom: 20px;
+    }
+    .avatar {
+      width: 130px; height: 130px; border-radius: 50%;
+      border: 5px solid var(--white);
+      box-shadow: 0 8px 32px var(--shadow);
+      object-fit: cover;
+      background: linear-gradient(135deg, #e8c49a, #c9956b);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 64px; line-height: 1;
+      /* fallback emoji if no real img */
+    }
+    .avatar-ring {
+      position: absolute; inset: -8px;
+      border-radius: 50%;
+      border: 2px dashed var(--accent2);
+      opacity: .5;
+      animation: spin 18s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hero-name {
+      font-size: 2.4rem; font-weight: 700; letter-spacing: .06em;
+      color: var(--accent); margin-bottom: 6px;
+    }
+    .hero-sub {
+      font-size: .95rem; color: var(--muted); letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .badge-row {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      margin-top: 22px;
+    }
+    .badge {
+      background: var(--white);
+      border: 1px solid var(--warm);
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: .82rem; color: var(--muted);
+      display: flex; align-items: center; gap: 6px;
+      box-shadow: 0 2px 8px var(--shadow);
+    }
+    .badge span.icon { font-size: 1rem; }
+    .badge strong { color: var(--text); }
+
+    /* ── TABS ── */
+    .tab-bar {
+      display: flex; justify-content: center; gap: 4px;
+      background: var(--white);
+      border-bottom: 1px solid var(--warm);
+      padding: 0 16px;
+      position: sticky; top: 0; z-index: 10;
+      box-shadow: 0 2px 12px rgba(0,0,0,.04);
+    }
+    .tab-btn {
+      padding: 16px 24px;
+      background: none; border: none; cursor: pointer;
+      font-size: .9rem; font-weight: 500;
+      color: var(--muted);
+      border-bottom: 3px solid transparent;
+      transition: color .2s, border-color .2s;
+      letter-spacing: .04em;
+    }
+    .tab-btn:hover { color: var(--accent); }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* ── PANELS ── */
+    .panel { display: none; padding: 48px 24px 72px; max-width: 860px; margin: 0 auto; }
+    .panel.active { display: block; }
+
+    /* ── PROFILE PANEL ── */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .info-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 16px var(--shadow);
+      border: 1px solid var(--sand);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .info-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px var(--shadow); }
+    .info-card .label {
+      font-size: .75rem; color: var(--muted); text-transform: uppercase;
+      letter-spacing: .1em; margin-bottom: 8px;
+    }
+    .info-card .value {
+      font-size: 1.1rem; font-weight: 600; color: var(--text);
+    }
+    .info-card .icon-big { font-size: 1.6rem; margin-bottom: 10px; }
+
+    .section-title {
+      font-size: 1rem; font-weight: 600; color: var(--accent);
+      letter-spacing: .08em; text-transform: uppercase;
+      margin-bottom: 20px; margin-top: 36px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-title::after {
+      content: ''; flex: 1; height: 1px; background: var(--warm);
+    }
+
+    .desc-box {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 24px 28px;
+      border: 1px solid var(--sand);
+      box-shadow: 0 2px 16px var(--shadow);
+      line-height: 1.85; color: var(--muted); font-size: .95rem;
+    }
+
+    /* ── TIMELINE PANEL ── */
+    .timeline { position: relative; padding-left: 32px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 8px; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent2), var(--warm));
+    }
+    .tl-item {
+      position: relative; margin-bottom: 40px;
+    }
+    .tl-dot {
+      position: absolute; left: -32px; top: 4px;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--white);
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 0 4px var(--cream);
+    }
+    .tl-date {
+      font-size: .78rem; color: var(--muted); letter-spacing: .08em;
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    .tl-card {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 3px 20px var(--shadow);
+      border: 1px solid var(--sand);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .tl-card:hover { transform: translateY(-3px); box-shadow: 0 10px 32px var(--shadow); }
+    .tl-img {
+      width: 100%; height: 200px; object-fit: cover;
+      background: linear-gradient(135deg, #e8c49a44, #c9956b44);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 80px;
+    }
+    .tl-body { padding: 18px 22px 22px; }
+    .tl-tag {
+      display: inline-block;
+      background: #f4ede4; color: var(--accent);
+      font-size: .72rem; font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase;
+      border-radius: 20px; padding: 3px 12px;
+      margin-bottom: 10px;
+    }
+    .tl-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .tl-desc { font-size: .88rem; color: var(--muted); line-height: 1.75; }
+
+    /* ── RELATIONSHIPS PANEL ── */
+    .rel-section-title {
+      font-size: .8rem; color: var(--muted);
+      letter-spacing: .12em; text-transform: uppercase;
+      margin-bottom: 16px; margin-top: 32px;
+      padding-left: 4px;
+    }
+    .rel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 14px;
+    }
+    .rel-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 22px 16px 18px;
+      text-align: center;
+      box-shadow: 0 2px 16px var(--shadow);
+      border: 1px solid var(--sand);
+      cursor: default;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .rel-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px var(--shadow); }
+    .rel-avatar {
+      width: 68px; height: 68px; border-radius: 50%;
+      margin: 0 auto 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 36px;
+      border: 3px solid var(--sand);
+    }
+    .rel-name { font-size: .95rem; font-weight: 700; margin-bottom: 4px; }
+    .rel-role {
+      font-size: .75rem; color: var(--muted);
+      background: var(--sand); border-radius: 20px;
+      display: inline-block; padding: 2px 10px;
+    }
+    .rel-desc { font-size: .78rem; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+
+    /* centre connector visual */
+    .network-hero {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0; margin: 8px 0 32px; position: relative;
+    }
+    .network-center {
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      border-radius: 50%;
+      width: 84px; height: 84px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 42px;
+      box-shadow: 0 4px 24px rgba(176,125,90,.35);
+      position: relative; z-index: 2;
+    }
+    .network-label {
+      text-align: center; margin-top: 10px;
+      font-weight: 700; font-size: .9rem; color: var(--accent);
+    }
+    .network-wrap { text-align: center; }
+
+    /* paw print decoration */
+    .paw-deco {
+      position: fixed; bottom: 24px; right: 28px;
+      font-size: 2rem; opacity: .18; user-select: none; pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="avatar-wrap">
+    <div class="avatar">🐾</div>
+    <div class="avatar-ring"></div>
+  </div>
+  <h1 class="hero-name">Luna</h1>
+  <p class="hero-sub">Shetland Sheepdog · 喜乐蒂牧羊犬</p>
+  <div class="badge-row">
+    <div class="badge"><span class="icon">🎀</span><strong>女生</strong></div>
+    <div class="badge"><span class="icon">🎂</span><strong>2022年3月15日</strong></div>
+    <div class="badge"><span class="icon">🏠</span><strong>星辰犬舍</strong></div>
+    <div class="badge"><span class="icon">🎨</span><strong>三色 Tri-color</strong></div>
+    <div class="badge"><span class="icon">📍</span><strong>上海</strong></div>
+  </div>
+</header>
+
+<!-- TAB BAR -->
+<nav class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab(this,'profile')">基本信息</button>
+  <button class="tab-btn"        onclick="switchTab(this,'timeline')">大事记</button>
+  <button class="tab-btn"        onclick="switchTab(this,'relations')">关系网络</button>
+</nav>
+
+<!-- ════════════════ PROFILE ════════════════ -->
+<section id="tab-profile" class="panel active">
+
+  <p class="section-title">身份档案</p>
+  <div class="profile-grid">
+    <div class="info-card">
+      <div class="icon-big">🐕</div>
+      <div class="label">正式名</div>
+      <div class="value">Luna · 露娜</div>
+    </div>
+    <div class="info-card">
+      <div class="icon-big">🎀</div>
+      <div class="label">性别</div>
+      <div class="value">女生 Female</div>
+    </div>
+    <div class="info-card">
+      <div class="icon-big">🎂</div>
+      <div class="label">出生日期</div>
+      <div class="value">2022年3月15日</div>
+    </div>
+    <div class="info-card">
+      <div class="icon-big">🏆</div>
+      <div class="label">血统编号</div>
+      <div class="value">SH-2022-0315-F</div>
+    </div>
+    <div class="info-card">
+      <div class="icon-big">🏠</div>
+      <div class="label">出生犬舍</div>
+      <div class="value">星辰犬舍</div>
+    </div>
+    <div class="info-card">
+      <div class="icon-big">🎨</div>
+      <div class="label">毛色</div>
+      <div class="value">黑白棕三色</div>
+    </div>
+    <div class="info-card">
+      <div class="icon-big">⚖️</div>
+      <div class="label">体重</div>
+      <div class="value">7.2 kg</div>
+    </div>
+    <div class="info-card">
+      <div class="icon-big">📏</div>
+      <div class="label">肩高</div>
+      <div class="value">36 cm</div>
+    </div>
+  </div>
+
+  <p class="section-title">关于 Luna</p>
+  <div class="desc-box">
+    Luna 是一只活泼开朗的三色喜乐蒂，天生对音乐有奇特的反应——每当听到钢琴曲就会安静地坐下来聆听。她性格温顺却不失灵动，最爱的事情是追着阳光在阳台上打滚，以及趁主人不注意偷拿袜子藏在床底。
+    <br/><br/>
+    作为典型的喜乐蒂，Luna 极具护家意识，陌生人来访时总是第一时间用洪亮的叫声"通报"。但只要主人一个眼神，她便乖乖安静下来。她用蓬松的鬃毛和一双琥珀色大眼征服了每一位见过她的人。
+  </div>
+
+  <p class="section-title">健康档案</p>
+  <div class="profile-grid">
+    <div class="info-card">
+      <div class="icon-big">💉</div>
+      <div class="label">疫苗状态</div>
+      <div class="value">年度疫苗已接种</div>
+    </div>
+    <div class="info-card">
+      <div class="icon-big">🦷</div>
+      <div class="label">上次洁牙</div>
+      <div class="value">2025年10月</div>
+    </div>
+    <div class="info-card">
+      <div class="icon-big">🩺</div>
+      <div class="label">主治医生</div>
+      <div class="value">Dr. 陈怡宁</div>
+    </div>
+    <div class="info-card">
+      <div class="icon-big">🧬</div>
+      <div class="label">MDR1 基因</div>
+      <div class="value">正常 (+/+)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ TIMELINE ════════════════ -->
+<section id="tab-timeline" class="panel">
+
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2022 · 03 · 15</div>
+      <div class="tl-card">
+        <div class="tl-img">🐣</div>
+        <div class="tl-body">
+          <span class="tl-tag">诞生</span>
+          <div class="tl-title">Luna 降临世界</div>
+          <div class="tl-desc">在星辰犬舍，妈妈 Stella 生下了四只小奶狗，Luna 是其中最安静、眼神最清澈的那一只。出生体重 210g，已经有了漂亮的三色花纹雏形。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2022 · 05 · 20</div>
+      <div class="tl-card">
+        <div class="tl-img">🏡</div>
+        <div class="tl-body">
+          <span class="tl-tag">回家</span>
+          <div class="tl-title">第一次到家</div>
+          <div class="tl-desc">65 天断奶后，Luna 第一次来到新家。面对陌生的环境她有些局促，但仅仅过了两个小时便爬上了沙发，把这里当成了自己的领地。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2022 · 08 · 10</div>
+      <div class="tl-card">
+        <div class="tl-img">🎓</div>
+        <div class="tl-body">
+          <span class="tl-tag">成长</span>
+          <div class="tl-title">完成基础训练课程</div>
+          <div class="tl-desc">历时两个月，Luna 以全班第一的速度学会了坐下、握手、趴下、等待四项基础指令。教练评价她"聪明、专注、极具可塑性"。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2023 · 02 · 14</div>
+      <div class="tl-card">
+        <div class="tl-img">🏅</div>
+        <div class="tl-body">
+          <span class="tl-tag">荣誉</span>
+          <div class="tl-title">上海犬展 · 幼犬组优秀奖</div>
+          <div class="tl-desc">参加人生第一场正式犬展，在喜乐蒂幼犬组中获评"优秀"等级。Luna 全程淡定，完全不怕人群，举止优雅令评委印象深刻。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2023 · 07 · 22</div>
+      <div class="tl-card">
+        <div class="tl-img">🌊</div>
+        <div class="tl-body">
+          <span class="tl-tag">探险</span>
+          <div class="tl-title">第一次去海边</div>
+          <div class="tl-desc">在舟山的沙滩上，Luna 第一次见到大海。起初她对海浪有些警惕，但最终还是勇敢地踩进了浅水区，留下了一串可爱的爪印。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2024 · 03 · 15</div>
+      <div class="tl-card">
+        <div class="tl-img">🎉</div>
+        <div class="tl-body">
+          <span class="tl-tag">纪念日</span>
+          <div class="tl-title">两岁生日派对</div>
+          <div class="tl-desc">六只狗狗朋友共同参加了 Luna 的两岁生日会。主人特别定制了鸡肉蔬菜蛋糕，Luna 以一贯的优雅姿态完成了"吹蜡烛"仪式（其实是用鼻子扑灭的）。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2025 · 11 · 08</div>
+      <div class="tl-card">
+        <div class="tl-img">🌸</div>
+        <div class="tl-body">
+          <span class="tl-tag">里程碑</span>
+          <div class="tl-title">CGC 认证通过</div>
+          <div class="tl-desc">顺利通过 Canine Good Citizen（犬只良好公民）认证测试，正式成为具备公共场所礼仪的认证犬只。全场最年轻的通过者之一。</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════ RELATIONS ════════════════ -->
+<section id="tab-relations" class="panel">
+
+  <!-- centre node -->
+  <div class="network-wrap">
+    <div class="network-hero">
+      <div class="network-center">🐾</div>
+    </div>
+    <div class="network-label">Luna 的关系圈</div>
+  </div>
+
+  <p class="rel-section-title">家族成员</p>
+  <div class="rel-grid">
+    <div class="rel-card">
+      <div class="rel-avatar" style="background:#fdf0e4;">🐕</div>
+      <div class="rel-name">Apollo</div>
+      <div class="rel-role">爸爸 · Father</div>
+      <div class="rel-desc">金色塞布尔，犬展冠军，遗传了 Luna 的好骨架和优雅步态。</div>
+    </div>
+    <div class="rel-card">
+      <div class="rel-avatar" style="background:#f0f4ff;">🐩</div>
+      <div class="rel-name">Stella</div>
+      <div class="rel-role">妈妈 · Mother</div>
+      <div class="rel-desc">三色标准色，性格温柔，Luna 的安静气质完全遗传自她。</div>
+    </div>
+    <div class="rel-card">
+      <div class="rel-avatar" style="background:#f4fff0;">🐶</div>
+      <div class="rel-name">Comet</div>
+      <div class="rel-role">哥哥 · Brother</div>
+      <div class="rel-desc">同窝最活泼的一只，现居北京，和 Luna 每年见一次面。</div>
+    </div>
+    <div class="rel-card">
+      <div class="rel-avatar" style="background:#fff0f4;">🐕‍🦺</div>
+      <div class="rel-name">Nova</div>
+      <div class="rel-role">妹妹 · Sister</div>
+      <div class="rel-desc">同窝最小的一只，双眼湛蓝，现已成为导盲犬候选。</div>
+    </div>
+  </div>
+
+  <p class="rel-section-title">狗狗朋友</p>
+  <div class="rel-grid">
+    <div class="rel-card">
+      <div class="rel-avatar" style="background:#fff8e6;">🦮</div>
+      <div class="rel-name">Mochi</div>
+      <div class="rel-role">最佳玩伴</div>
+      <div class="rel-desc">邻居的柯基，每天下楼必须一起跑圈，形影不离。</div>
+    </div>
+    <div class="rel-card">
+      <div class="rel-avatar" style="background:#f0faf5;">🐕</div>
+      <div class="rel-name">Biscuit</div>
+      <div class="rel-role">公园好友</div>
+      <div class="rel-desc">金毛大哥，性格憨厚，是 Luna 撒娇的首选对象。</div>
+    </div>
+    <div class="rel-card">
+      <div class="rel-avatar" style="background:#f5f0ff;">🐾</div>
+      <div class="rel-name">Miso</div>
+      <div class="rel-role">训练同学</div>
+      <div class="rel-desc">边牧女生，一起上过训练课，两只互相较劲、共同进步。</div>
+    </div>
+    <div class="rel-card">
+      <div class="rel-avatar" style="background:#fff4f0;">🐈</div>
+      <div class="rel-name">橘子</div>
+      <div class="rel-role">猫咪邻居</div>
+      <div class="rel-desc">楼上的橘猫，起初剑拔弩张，现在已经可以平静共处一室。</div>
+    </div>
+  </div>
+
+  <p class="rel-section-title">重要的人类</p>
+  <div class="rel-grid">
+    <div class="rel-card">
+      <div class="rel-avatar" style="background:#fdf0e4; font-size:32px;">👩</div>
+      <div class="rel-name">主人·小雨</div>
+      <div class="rel-role">最爱的人</div>
+      <div class="rel-desc">每天陪 Luna 散步两次，用零食和爱心将她养得白白胖胖。</div>
+    </div>
+    <div class="rel-card">
+      <div class="rel-avatar" style="background:#f0f8ff; font-size:32px;">👨</div>
+      <div class="rel-name">铲屎官·阿杰</div>
+      <div class="rel-role">副主人</div>
+      <div class="rel-desc">负责铲屎、洗澡、剪指甲，以及在 Luna 撒娇时无条件投降。</div>
+    </div>
+    <div class="rel-card">
+      <div class="rel-avatar" style="background:#f5fff0; font-size:32px;">👩‍⚕️</div>
+      <div class="rel-name">Dr. 陈怡宁</div>
+      <div class="rel-role">主治医生</div>
+      <div class="rel-desc">上海爱宠动物医院的资深犬科医生，Luna 最信任的"白大褂"。</div>
+    </div>
+    <div class="rel-card">
+      <div class="rel-avatar" style="background:#fff0f8; font-size:32px;">🧑‍🏫</div>
+      <div class="rel-name">Coach Mike</div>
+      <div class="rel-role">训练师</div>
+      <div class="rel-desc">帮助 Luna 完成 CGC 认证的专业训犬师，温和而有耐心。</div>
+    </div>
+  </div>
+
+</section>
+
+<div class="paw-deco">🐾</div>
+
+<script>
+  function switchTab(btn, id) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + id).classList.add('active');
+  }
+</script>
+</body>
+</html>

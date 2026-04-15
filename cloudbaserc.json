@@ -1,0 +1,15 @@
+{
+  "envId": "jiyuan1994-4gsax6kt258b49ec",
+  "framework": {
+    "name": "my-sheltie",
+    "plugins": {
+      "hosting": {
+        "use": "@cloudbase/framework-plugin-website",
+        "inputs": {
+          "outputPath": "./",
+          "cloudPath": "/"
+        }
+      }
+    }
+  }
+}
